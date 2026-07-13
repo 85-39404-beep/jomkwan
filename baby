@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shop - Summer Palette</title>
+    <style>
+        /* กำหนดค่าสีตามรูปภาพที่ให้มา */
+        :root {
+            --denim: #CA9FB1;       /* สี Denim ในภาพ (จากโค้ดสีจริง #CA9FB1) */
+            --candy-pink: #FFB7CF;  /* สี Candy Pink */
+            --sunshine: #FFF8B2;    /* สี Sunshine Pastel */
+            --flamingo: #FF91C0;    /* สี Flamingo */
+            --breeze: #BED1E8;      /* สี Breeze */
+            --dark-text: #4A4A4A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--breeze), var(--candy-pink));
+            color: var(--dark-text);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* เอนิเมชันฟองอากาศลอยขยับไปมา */
+        .bubble-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            bottom: -50px;
+            animation: floatUp 8s infinite ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-105vh) translateX(50px); opacity: 0; }
+        }
+
+        /* ส่วนหัว (Header) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--flamingo);
+            text-shadow: 1px 1px 2px #fff;
+        }
+
+        .header-right {
+            font-size: 14px;
+            color: var(--dark-text);
+        }
+
+        /* แถบรูปภาพตกแต่งที่เปลี่ยนรูปได้ */
+        .banner-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .change-banner-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--sunshine);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* ส่วนไบโอและตัวละครกระพริบตา */
+        .bio-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* ตัวละครจำลองแบบ CSS กระพริบตาได้ */
+        .character-box {
+            width: 100px;
+            height: 100px;
+            background: var(--sunshine);
+            border-radius: 50%;
+            position: relative;
+            margin-bottom: 15px;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .character-eye {
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 40px;
+            animation: blink 4s infinite;
+        }
+
+        .eye-left { left: 30px; }
+        .eye-right { right: 30px; }
+
+        .character-mouth {
+            width: 20px;
+            height: 10px;
+            border-bottom: 3px solid #333;
+            border-radius: 0 0 10px 10px;
+            position: absolute;
+            top: 60px;
+            left: 40px;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .shop-name {
+            font-size: 32px;
+            color: var(--flamingo);
+            margin-bottom: 10px;
+        }
+
+        .bio-text {
+            max-width: 600px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* ช่องทางการติดต่อ */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .contact-btn:hover { transform: translateY(-3px); }
+        .btn-line { background-color: #06C755; }
+        .btn-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-fb { background-color: #1877F2; }
+        .btn-x { background-color: #000000; }
+
+        /* ระบบเช็คคิวงาน */
+        .queue-section {
+            background: rgba(255, 255, 255, 0.7);
+            width: 90%;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .queue-input {
+            width: 70%;
+            padding: 10px;
+            border: 2px solid var(--breeze);
+            border-radius: 10px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .queue-btn {
+            padding: 10px 20px;
+            background: var(--denim);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .queue-result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--flamingo);
+        }
+
+        /* แถบเมนูยาวแนวนอน */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            background: var(--denim);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            padding: 15px 30px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--flamingo);
+        }
+
+        /* การจัดการเนื้อหาแต่ละหน้า */
+        .page-content {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* หน้าที่ 1: รายละเอียดและข้อห้าม */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) { .rules-grid { grid-template-columns: 1fr; } }
+
+        .rules-box {
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .rules-box h3 { color: var(--flamingo); margin-bottom: 15px; }
+        .rules-box ul { padding-left: 20px; line-height: 1.8; }
+
+        /* หน้าที่ 2: เรทราคาและระยะเวลา (แบบตารางดูง่ายไม่มึนตึ้บ) */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .price-table th, .price-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .price-table th {
+            background-color: var(--breeze);
+            color: var(--dark-text);
+        }
+
+        .price-table tr:hover { background-color: rgba(255,255,255,0.5); }
+
+        /* หน้าที่ 3: กลุ่มลงงาน 50+ กลุ่ม */
+        .group-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .group-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            padding: 15px;
+            transition: transform 0.2s;
+        }
+
+        .group-card:hover { transform: translateY(-5px); }
+
+        .group-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer; /* กดแล้วดูรูปใหญ่ได้ไม่เด้งออก */
+        }
+
+        .group-title { font-weight: bold; margin: 10px 0 5px 0; }
+        .group-desc { font-size: 13px; color: #777; height: 40px; overflow: hidden; }
+        .group-price { color: var(--flamingo); font-weight: bold; margin: 8px 0; }
+        
+        .group-link {
+            display: inline-block;
+            padding: 6px 15px;
+            background: var(--breeze);
+            color: var(--dark-text);
+            text-decoration: none;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* ระบบ Popup ดูรูปภาพตัวอย่างแบบไม่เด้งออกจากเว็บ (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: white; font-size: 40px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bubble-bg" id="bubbleBg"></div>
+
+    <header>
+        <div class="logo">SummerStudio ✨</div>
+        <div class="header-right">ยินดีต้อนรับสู่หน้าร้านหลักของเราค่ะ เพลิดเพลินไปกับซัมเมอร์นี้กันนะ!</div>
+    </header>
+
+    <div class="banner-container">
+        <img id="bannerImg" class="banner-img" src="https://picsum.photos/id/103/1200/300" alt="Banner">
+        <button class="change-banner-btn" onclick="changeBanner()">เปลี่ยนรูปภาพตกแต่ง 📸</button>
+    </div>
+
+    <div class="bio-section">
+        <div class="character-box">
+            <div class="character-eye eye-left"></div>
+            <div class="character-eye eye-right"></div>
+            <div class="character-mouth"></div>
+        </div>
+        <h1 class="shop-name">SummerStudio</h1>
+        <p class="bio-text">สวัสดีค่ะ! ร้านของเรายินดีให้บริการรับออกแบบกราฟิก วาดรูป และสร้างสรรค์ผลงานตามสไตล์ที่คุณต้องการ ในโทนสีพาสเทลสดใส อบอุ่นใจ สนใจดูเรทราคาและผลงานด้านล่างได้เลยค่ะ</p>
+    </div>
+
+    <div class="contact-container">
+        <a href="https://line.me" target="_blank" class="contact-btn btn-line">Line Official</a>
+        <a href="https://instagram.com" target="_blank" class="contact-btn btn-ig">Instagram</a>
+        <a href="https://facebook.com" target="_blank" class="contact-btn btn-fb">Facebook</a>
+        <a href="https://x.com" target="_blank" class="contact-btn btn-x">X (Twitter)</a>
+    </div>
+
+    <div class="queue-section">
+        <h3>🔍 ตรวจสอบคิวงานของคุณ</h3>
+        <p style="font-size: 13px; color:#666; margin-bottom: 10px;">กรอกรหัสลูกค้าที่ได้รับจากทางร้านเพื่อเช็คสถานะ</p>
+        <input type="text" id="queueInput" class="queue-input" placeholder="ตัวอย่าง: CUST001">
+        <button class="queue-btn" onclick="checkQueue()">ตรวจสอบ</button>
+        <div id="queueResult" class="queue-result"></div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-item active" onclick="switchPage('page1', this)">รายละเอียด & ข้อห้าม</div>
+        <div class="nav-item" onclick="switchPage('page2', this)">เรทราคา & ระยะเวลา</div>
+        <div class="nav-item" onclick="switchPage('page3', this)">กลุ่มลงงานของร้าน</div>
+    </div>
+
+    <div id="page1" class="page-content active">
+        <h2>📋 รายละเอียดการสั่งงานและข้อห้าม</h2>
+        <br><hr><br>
+        <div class="rules-grid">
+            <div class="rules-box">
+                <h3>ขั้นตอนการสั่งงาน</h3>
+                <ul>
+                    <li>ทักแชททางช่องทางติดต่อด้านบนเพื่อบรีฟงาน</li>
+                    <li>ทางร้านประเมินราคาและแจ้งรหัสลูกค้าสำหรับการเช็คคิว</li>
+                    <li>ชำระมัดจำ 50% หรือเต็มจำนวนก่อนเริ่มงาน</li>
+                    <li>แก้งานฟรีได้ไม่เกิน 3 ครั้ง ครั้งถัดไปมีค่าใช้จ่ายเพิ่มเติม</li>
+                </ul>
+            </div>
+            <div class="rules-box" style="border-left: 4px solid var(--flamingo);">
+                <h3>❌ ข้อห้ามและเงื่อนไขสำคัญ</h3>
+                <ul>
+                    <li>ห้ามนำรูปภาพไปใช้ในเชิงพาณิชย์ ยกเว้นแต่จะตกลงราคาเชิงพาณิชย์แล้ว</li>
+                    <li>ห้ามนำผลงานไปแอบอ้างว่าเป็นผู้แต่งหรือผู้วาดเอง</li>
+                    <li>ไม่รับงานเร่งด่วนประเภทลัดคิวภายใน 2 ชั่วโมงเด็ดขาด</li>
+                    <li>หากกดยกเลิกงานหลังจากร้านเริ่มลงเส้นไปแล้ว จะไม่มีการคืนมัดจำ</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="page2" class="page-content">
+        <h2>💰 ตารางเรทราคา และระยะเวลาการทำงาน</h2>
+        <p>แยกสัดส่วนชัดเจนเพื่อให้ดูง่ายและเลือกสเกลงานได้สะดวกครับ</p>
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th>ประเภทงาน</th>
+                    <th>รายละเอียด / สิ่งที่จะได้รับ</th>
+                    <th>ราคาเริ่มต้น</th>
+                    <th>ระยะเวลาทำงาน</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Logo Design</b></td>
+                    <td>โลโก้ร้านค้า ไฟล์ .PNG โปร่งใส และไฟล์ .PSD</td>
+                    <td>350 บาท</td>
+                    <td>3 - 5 วัน</td>
+                </tr>
+                <tr>
+                    <td><b>Chibi Character</b></td>
+                    <td>ตัวละครจิบิน่ารัก ลงสีเต็มตัว พื้นหลังโปร่งใส</td>
+                    <td>250 บาท</td>
+                    <td>2 - 4 วัน</td>
+                </tr>
+                <tr>
+                    <td><b>Banner FB / IG</b></td>
+                    <td>ภาพปกเพจ หรือภาพโปรโมทขนาดมาตรฐาน</td>
+                    <td>400 บาท</td>
+                    <td>4 - 6 วัน</td>
+                </tr>
+                <tr>
+                    <td><b>Card Design</b></td>
+                    <td>การ์ดขอบคุณ นามบัตร หรือการ์ดเนื่องในโอกาสพิเศษ</td>
+                    <td>150 บาท</td>
+                    <td>1 - 2 วัน</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="page3" class="page-content">
+        <h2>📦 กลุ่มลงงานทั้งหมดของทางร้าน</h2>
+        <p style="margin-bottom: 20px;">คลิกที่รูปภาพเพื่อขยายดูตัวอย่างงานชัดๆ โดยไม่ต้องเด้งออกจากตัวเว็บ!</p>
+        
+        <div class="group-grid" id="groupGrid">
+            </div>
+    </div>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+        // 1. สร้างฟองอากาศลอยสุ่มขยับไปมา
+        const bubbleBg = document.getElementById('bubbleBg');
+        for (let i = 0; i < 20; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            const size = Math.random() * 40 + 10;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${Math.random() * 100}%`;
+            bubble.style.animationDelay = `${Math.random() * 8}s`;
+            bubble.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            bubbleBg.appendChild(bubble);
+        }
+
+        // 2. ฟังก์ชันเปลี่ยนรูปแบนเนอร์ตกแต่ง
+        const bannerImages = [
+            "https://picsum.photos/id/103/1200/300",
+            "https://picsum.photos/id/142/1200/300",
+            "https://picsum.photos/id/250/1200/300"
+        ];
+        let currentBannerIdx = 0;
+        function changeBanner() {
+            currentBannerIdx = (currentBannerIdx + 1) % bannerImages.length;
+            document.getElementById('bannerImg').src = bannerImages[currentBannerIdx];
+        }
+
+        // 3. ระบบจำลองข้อมูลเช็คคิวงาน
+        const mockQueueData = {
+            "CUST001": { queue: 2, status: "กำลังลงสี 🎨" },
+            "CUST002": { queue: 5, status: "รอคิวถัดไป ⏳" },
+            "CUST003": { queue: 1, status: "ตัดเส้นเสร็จแล้ว/กำลังจัดส่ง 📦" }
+        };
+        function checkQueue() {
+            const input = document.getElementById('queueInput').value.trim().toUpperCase();
+            const resultDiv = document.getElementById('queueResult');
+            if (mockQueueData[input]) {
+                resultDiv.innerHTML = `คุณอยู่คิวที่: ${mockQueueData[input].queue} <br> สถานะปัจจุบัน: ${mockQueueData[input].status}`;
+            } else {
+                resultDiv.innerHTML = "❌ ไม่พบรหัสคิวนี้ กรุณาตรวจสอบรหัสอีกครั้งค่ะ";
+            }
+        }
+
+        // 4. ฟังก์ชันสลับหน้าเพจผ่านแถบเมนูแนวนอน
+        function switchPage(pageId, element) {
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        // 5. วนลูปสร้างกลุ่มลงงาน 50 กลุ่มอัตโนมัติแบบมีระเบียบ
+        const groupGrid = document.getElementById('groupGrid');
+        for (let i = 1; i <= 50; i++) {
+            const card = document.createElement('div');
+            card.classList.add('group-card');
+            
+            // ใช้รูปจาก Picsum สุ่มไอดีตามเลขลูป
+            const imgUrl = `https://picsum.photos/id/${(i+10) % 50}/300/200`;
+            
+            card.innerHTML = `
+                <img class="group-img" src="${imgUrl}" alt="Group ${i}" onclick="openModal('${imgUrl}')">
+                <div class="group-title">กลุ่มผลงานที่ ${i}</div>
+                <div class="group-desc">คำอธิบายรายละเอียดผลงานกลุ่มที่ ${i} งานน่ารักสไตล์ซัมเมอร์</div>
+                <div class="group-price">ราคา 150.-</div>
+                <a href="https://line.me" target="_blank" class="group-link">เข้ากลุ่มรับของ</a>
+            `;
+            groupGrid.appendChild(card);
+        }
+
+        // 6. ระบบเปิดดูรูปภาพตัวอย่างใหญ่ขึ้นโดยไม่เด้งออกจากเว็บ
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        function openModal(imgSrc) {
+            modal.style.display = "flex";
+            modalImg.src = imgSrc;
+        }
+        function closeModal() {
+            modal.style.display = "none";
+        }
+    </script>
+</body>
+</html>
