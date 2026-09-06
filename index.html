@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARI store.com</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+      (function() {
+        emailjs.init("sFE9KeBnfn5spMlAa");
+      })();
+    </script>
+
+    <style>
+        :root {
+            --pink-main: #ffb6c1;
+            --pink-soft: #ffe4e1;
+            --pink-bg: #fff0f5;
+            --pink-dark: #ff69b4;
+            --white: #ffffff;
+            --text-color: #5a4b4c;
+            --shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            color: var(--text-color);
+            padding-bottom: 90px;
+        }
+
+        header {
+            background-color: var(--white);
+            padding: 15px 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--pink-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--pink-dark);
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -2px;
+            right: -5px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+            box-shadow: 0 -4px 15px rgba(255, 182, 193, 0.3);
+            z-index: 999;
+        }
+
+        .bottom-nav button {
+            background: none;
+            border: none;
+            color: #888;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+        }
+
+        .bottom-nav button i {
+            font-size: 1.1rem;
+            margin-bottom: 3px;
+        }
+
+        .bottom-nav button.active {
+            color: var(--pink-dark);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .page {
+            display: none;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page.active {
+            display: block !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--pink-dark);
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px dashed var(--pink-main);
+            padding-bottom: 10px;
+        }
+
+        .admin-only {
+            display: none !important;
+        }
+
+        body.is-admin .admin-only {
+            display: inline-flex !important;
+        }
+
+        body.is-admin select.admin-only {
+            display: block !important;
+        }
+
+        .admin-add-btn {
+            background: #2ed573;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 15px;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .admin-add-btn:hover { background: #26af5f; }
+
+        .profile-card { text-align: center; }
+        
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: var(--white);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--pink-main);
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.5);
+            overflow: hidden;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        #page3 .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        #page3 .card {
+            padding: 8px;
+        }
+
+        #page3 .card img {
+            height: 120px;
+        }
+
+        #page3 .card h4 {
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        #page3 .price {
+            font-size: 0.85rem;
+            margin: 4px 0;
+        }
+
+        #page3 .btn-preview, #page3 .btn {
+            padding: 5px 8px;
+            font-size: 0.75rem;
+        }
+
+        .card {
+            border: 1px solid var(--pink-soft);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            padding: 10px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .price {
+            color: var(--pink-dark);
+            font-weight: bold;
+            margin: 8px 0 4px 0;
+        }
+
+        .btn-preview {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: transparent;
+            color: var(--pink-dark);
+            border: 1.5px solid var(--pink-main);
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-preview:hover {
+            background-color: var(--pink-soft);
+            border-color: var(--pink-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            background-color: var(--pink-main);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover { background-color: var(--pink-dark); }
+
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 450px;
+            margin: 10px auto 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff0f5;
+            border: 1.5px solid var(--pink-soft);
+            padding: 12px 16px;
+            border-radius: 16px;
+            transition: 0.2s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--pink-main);
+            box-shadow: 0 4px 10px rgba(255, 182, 193, 0.2);
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .contact-link:hover {
+            transform: scale(1.15);
+        }
+
+        .contact-icon {
+            font-size: 2.2rem;
+            color: var(--pink-dark) !important;
+        }
+
+        .copy-btn-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            border: 1px solid var(--pink-main);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--text-color);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .copy-btn-group:hover {
+            background: var(--pink-main);
+            color: white;
+        }
+
+        .bank-account-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .account-oval-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .account-badge {
+            background-color: var(--pink-dark);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(255, 105, 180, 0.3);
+            text-transform: uppercase;
+        }
+
+        .account-pill {
+            flex: 1;
+            background-color: #fff0f5;
+            border: 1.5px solid var(--pink-main);
+            color: var(--text-color);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .copy-circle-btn {
+            width: 36px;
+            height: 36px;
+            background-color: var(--white);
+            border: 1.5px solid var(--pink-main);
+            color: var(--pink-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .copy-circle-btn:hover {
+            background-color: var(--pink-dark);
+            color: var(--white);
+            border-color: var(--pink-dark);
+            transform: scale(1.08);
+        }
+
+        .order-step-box {
+            background: #ffffff;
+            border: 2px solid var(--pink-soft);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(255, 182, 193, 0.15);
+        }
+
+        .order-step-title {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: var(--pink-dark);
+            margin-bottom: 12px;
+        }
+
+        .order-sub-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background-color: var(--pink-bg);
+            border-radius: 12px;
+        }
+
+        .oval-label {
+            background-color: var(--pink-main);
+            color: var(--white);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .oval-label.small {
+            font-size: 0.75rem;
+            padding: 3px 10px;
+        }
+
+        .link-btn-sub {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--white);
+            color: var(--pink-dark);
+            border: 1.5px solid var(--pink-dark);
+            padding: 5px 12px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .link-btn-sub:hover {
+            background: var(--pink-dark);
+            color: var(--white);
+        }
+
+        .order-desc-text {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 10px;
+            border: 4px solid white;
+        }
+
+        .pass-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 350px;
+            width: 85%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .pass-input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1.5px solid var(--pink-main);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .pass-btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .queue-card-modern {
+            background: #ffffff;
+            border: 1px solid #ffe4e1;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(255, 182, 193, 0.15);
+        }
+
+        .queue-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .queue-title {
+            font-weight: 600;
+            color: #5a4b4c;
+            font-size: 0.95rem;
+        }
+
+        .status-badge {
+            background: #fff0f5;
+            color: #ff69b4;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: 1px solid #ffb6c1;
+        }
+
+        .queue-detail {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .progress-track {
+            background: #f1f2f6;
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill-modern {
+            height: 100%;
+            background: linear-gradient(90deg, #ffb6c1, #ff69b4);
+            border-radius: 10px;
+            transition: width 0.4s ease-in-out;
+        }
+
+        .status-select-modern {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #ffe4e1;
+            background-color: #fafafa;
+            color: #5a4b4c;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .checkout-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .qr-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .qr-img {
+            width: 180px;
+            height: 180px;
+            margin: 10px auto;
+            border: 2px solid var(--pink-main);
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .form-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--pink-main);
+            border-radius: 10px;
+        }
+
+        .success-card {
+            border: 2px solid var(--pink-main);
+            border-radius: 15px;
+            padding: 20px;
+            background-color: var(--pink-soft);
+            margin-top: 15px;
+        }
+
+        .admin-status-bar {
+            background: #2ed573;
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        body.is-admin .admin-status-bar {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-status-bar" id="adminStatusBar">
+        🔓 อยู่ในโหมดผู้ดูแลระบบ (Admin Mode) — <a href="#" onclick="logoutAdmin()" style="color:white; text-decoration:underline;">ออกจากระบบ</a>
+    </div>
+
+    <header>
+        <div class="logo"><i class="fas fa-heart"></i> WARIワリ store.com</div>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="openLoginModal()" title="จัดการระบบ">
+                <i class="fas fa-cog" id="adminIcon"></i>
+            </button>
+            <button class="icon-btn" id="cartBtn" onclick="openCartModal()" style="display:none;">
+                <i class="fas fa-shopping-basket"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- PAGE 1: ABOUT ME -->
+        <div id="page1" class="page active">
+            <h2>ABOUT ME</h2>
+            <div class="profile-card">
+                <div class="profile-img">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y2ZTZ3cGthZXh4amFiOHFidW96NmRxMzIydXQyY2g2ZGthMGF2YSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kZ3SswLbe0eL99Zno7/giphy.gif" alt="Profile GIF" id="myProfilePic">
+                </div>
+                
+                <button class="admin-add-btn admin-only" onclick="changeCoverImage()" style="margin: 0 auto 15px;">
+                    <i class="fas fa-image"></i> เปลี่ยนรูปโปรไฟล์ / หน้าปก
+                </button>
+
+                <h3>warichan - desu</h3>
+                <p style="margin-top: 10px; color: #777;">
+                    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡞⠳⣄⣀⣠⠞⢷<br>
+                    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ㅤ𑣲 ยินดีต้อนรับเข้าสู่อาณาจักรของวาริคั้บ<br>
+                    ⠀⠀⠀⠀ สามารถชมผลงานและสั่งซื้อสินค้าผ่านเว็บได้เลยน้าคะ<br>
+                    ⠀⠀⠀⠀⠀⠀⠀⠀⠀ ͝ ︶ ·̩͙⏝ ͝ ୨୧ ͝ ⏝ ·̩͙︶ ͝ <br>
+                    ⠀⠀⠀⠀⠀introduce myself ( 導入 )⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⁰ᨵᩥ⁰　<br>
+                    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀∧ ⑅ ∧<br>
+                    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀𐔌˶ˆᗜˆ˵𐦯<br>
+                    ⠀⠀สวัสดีค่ะ " วาริ "เองนะคะหรือจะเรียกว่า "ขวัญ" ก็ได้ค่ะ<br>
+                    ⠀⠀:¨ ·.· ¨: 　 ֹ۪⠀⪩ ⪨<br>
+                    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ `· . ขวัญ & kwan คือชื่อเล่น oc เค้าเอง<br>
+                    ⠀⠀⠀⠀⠀⠀⠀ ส่วน วาริ - wari มาจากชื่อจริง ver.ดัดแปลง คิคิ
+                </p>
+            </div>
+        </div>
+
+        <!-- PAGE 2: HOW TO ORDER -->
+        <div id="page2" class="page">
+            <h2>How to order</h2>
+            <p style="text-align: center; color: #888; font-size: 0.85rem; margin-top: -10px; margin-bottom: 20px;">
+                ขั้นตอนการสั่งทำงานป้าย
+            </p>
+            
+            <div class="order-step-box">
+                <div class="order-step-title">1. Choose block & toon.</div>
+                
+                <div class="order-sub-row">
+                    <span class="oval-label small">Block</span>
+                    <a href="https://tinyurl.com/alwaysbefavlittlekitty" target="_blank" class="link-btn-sub">
+                        <i class="fas fa-link"></i> ลิงก์
+                    </a>
+                </div>
+
+                <div class="order-sub-row">
+                    <span class="oval-label small">Toon</span>
+                    <a href="https://tinyurl.com/minibunkitty" target="_blank" class="link-btn-sub">
+                        <i class="fas fa-link"></i> ลิงก์
+                    </a>
+                </div>
+            </div>
+
+            <div class="order-step-box">
+                <div class="order-step-title">2. Briefing with further details and payment instructions.</div>
+                <p class="order-desc-text">
+                    ส่งรายละเอียดบรีฟงานที่ต้องการ และรับคำแนะนำสำหรับการชำระเงินจากแอดมิน
+                </p>
+            </div>
+
+            <div class="order-step-box">
+                <div class="order-step-title">3. After you have completed the payment, You will receive your queue number.</div>
+                <p class="order-desc-text">
+                    หลังจากแจ้งชำระเงินเรียบร้อยแล้ว คุณจะได้รับหมายเลขคิวสำหรับติดตามสถานะงาน
+                </p>
+            </div>
+
+            <div style="font-style: italic; font-size: 0.8rem; color: #888; line-height: 1.5; margin-top: 15px; padding: 0 5px;">
+                <p style="color: #ff69b4; font-weight: bold;">***หมายเหตุ</p>
+                <p>เลขที่อยู่ข้างหลังชื่อแต่ละไดร์ฟเป็นเพียงราคาขั้นต่ำเท่านั้น และจะยึดราคาตัวละครที่ท่านเลือกเป็นหลัก</p>
+                <p style="margin-top: 6px;">
+                    หากต้องการใส่ตัวละคร &gt;1 ตัวในงาน<br>
+                    จะคิดราคา เพิ่ม ตามตัวละครที่ท่านเลือก<br>
+                    (กรณีใช้ตัวละครจากทางร้าน)
+                </p>
+            </div>
+        </div>
+
+        <!-- PAGE 3: GROUP PRODUCTS -->
+        <div id="page3" class="page">
+            <h2>รวมกลุ่มทั้งหมดที่วาริมี ♡</h2>
+            <div style="text-align: right;">
+                <button class="admin-add-btn admin-only" onclick="openAddItemModal('product')">
+                    <i class="fas fa-plus-circle"></i> เพิ่มสินค้า
+                </button>
+            </div>
+            <div class="grid" id="productGrid"></div>
+        </div>
+
+        <!-- PAGE 4: WORKS -->
+        <div id="page4" class="page">
+            <h2>work</h2>
+            <div style="text-align: right;">
+                <button class="admin-add-btn admin-only" onclick="openAddItemModal('artwork')">
+                    <i class="fas fa-plus-circle"></i> เพิ่มผลงาน
+                </button>
+            </div>
+            <div class="grid" id="artworkGrid"></div>
+        </div>
+
+        <!-- PAGE 5: QUEUE STATUS -->
+        <div id="page5" class="page">
+            <h2>สถานะคิวงาน</h2>
+            <div id="queueList"></div>
+        </div>
+
+        <!-- PAGE 6: CONTACT -->
+        <div id="page6" class="page">
+            <h2>ช่องทางการติดต่อ</h2>
+            <p style="text-align: center; color: #888; font-size: 0.85rem; margin-bottom: 15px;">
+                ⠀⠀ ࣪ ׅ ⊹ ♡ <br>
+                ⠀- กดที่ icon เพื่อไปยังหน้า profile <br>
+                ⠀⠀⠀𑣲or ᅠ 𔘓 ׅ <br>
+                ⠀- กดที่ปุ่มเพื่อคัดลอกชื่อผู้ใช้
+            </p>
+            
+            <div class="contact-container">
+                <div class="contact-item">
+                    <a href="https://lin.ee/pJnHZL9" target="_blank" class="contact-link" title="กดเพื่อไปยัง LINE">
+                        <i class="fab fa-line contact-icon"></i>
+                    </a>
+                    <button class="copy-btn-group" onclick="copyUsername('@531clych', 'LINE')">
+                        <span>@531clych</span>
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="contact-item">
+                    <a href="https://www.facebook.com/share/18WLcKYEmB/" target="_blank" class="contact-link" title="กดเพื่อไปยัง Facebook">
+                        <i class="fab fa-facebook contact-icon"></i>
+                    </a>
+                    <button class="copy-btn-group" onclick="copyUsername('JዐMKWⓐN ۦ', 'Facebook')">
+                        <span>JዐMKWⓐN ۦ</span>
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="contact-item">
+                    <a href="https://x.com/aboutcytherea" target="_blank" class="contact-link" title="กดเพื่อไปยัง X">
+                        <i class="fab fa-x-twitter contact-icon"></i>
+                    </a>
+                    <button class="copy-btn-group" onclick="copyUsername('@aboutcytherea', 'X')">
+                        <span>@aboutcytherea</span>
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="contact-item">
+                    <a href="https://www.threads.com/@chu.minibunmuffin" target="_blank" class="contact-link" title="กดเพื่อไปยัง Threads">
+                        <i class="fab fa-threads contact-icon"></i>
+                    </a>
+                    <button class="copy-btn-group" onclick="copyUsername('@chu.minibunmuffin', 'Threads')">
+                        <span>@chu.minibunmuffin</span>
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <button class="nav-btn active" onclick="switchPage('page1', this)">
+            <i class="fas fa-user"></i>
+            <span>about</span>
+        </button>
+        <button class="nav-btn" onclick="switchPage('page2', this)">
+            <i class="fas fa-file-invoice"></i>
+            <span>order</span>
+        </button>
+        <button class="nav-btn" onclick="switchPage('page3', this)">
+            <i class="fas fa-store"></i>
+            <span>group</span>
+        </button>
+        <button class="nav-btn" onclick="switchPage('page4', this)">
+            <i class="fas fa-palette"></i>
+            <span>work</span>
+        </button>
+        <button class="nav-btn" onclick="switchPage('page5', this)">
+            <i class="fas fa-list-ol"></i>
+            <span>queue</span>
+        </button>
+        <button class="nav-btn" onclick="switchPage('page6', this)">
+            <i class="fas fa-address-book"></i>
+            <span>contact</span>
+        </button>
+    </div>
+
+    <!-- MODALS -->
+    <div id="loginModal" class="modal">
+        <div class="pass-box">
+            <h4 style="color: var(--pink-dark); margin-bottom: 10px;">🔒 เข้าสู่ระบบ Admin</h4>
+            <p style="font-size: 0.85rem; color: #666;">กรุณากรอกรหัสผ่านเพื่อเปิดโหมดจัดการ</p>
+            <input type="password" id="loginPassInput" class="pass-input" placeholder="ใส่รหัสผ่าน..." autocomplete="off">
+            <p id="loginErrorText" style="color: #ff4757; font-size: 0.85rem; margin-bottom: 10px; display: none;"></p>
+            <div class="pass-btn-group">
+                <button class="btn" onclick="submitLogin()">ตกลง</button>
+                <button class="btn" style="background:#ccc;" onclick="closeLoginModal()">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addItemModal" class="modal">
+        <div class="pass-box" style="max-width: 400px;">
+            <h4 id="addItemModalTitle" style="color: var(--pink-dark); margin-bottom: 10px;">➕ เพิ่มรายการใหม่</h4>
+            
+            <input type="text" id="itemNameInput" class="pass-input" placeholder="ชื่อรายการ/สินค้า">
+            <input type="number" id="itemPriceInput" class="pass-input" placeholder="ราคา (บาท)">
+            <input type="text" id="itemImgInput" class="pass-input" placeholder="ใส่ลิงก์รูปภาพสินค้า (URL)">
+            <input type="text" id="itemPreviewInput" class="pass-input" placeholder="ใส่ลิงก์ตัวอย่างสินค้า (URL) - ไม่ใส่ก็ได้">
+            
+            <p id="addErrorText" style="color: #ff4757; font-size: 0.85rem; margin-bottom: 10px; display: none;"></p>
+            
+            <div class="pass-btn-group">
+                <button class="btn" onclick="submitAddNewItem()">บันทึกเพิ่มรายการ</button>
+                <button class="btn" style="background:#ccc;" onclick="closeAddItemModal()">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="imgModal" class="modal" onclick="this.style.display='none'">
+        <img id="modalImg" src="">
+    </div>
+
+    <div id="previewModal" class="modal" onclick="this.style.display='none'">
+        <img id="previewModalImg" src="">
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="checkout-box">
+            <div id="step1">
+                <h3>ตระกร้าสินค้า</h3>
+                <div id="cartItemsList" style="margin: 15px 0; text-align: left;"></div>
+                <h4 style="margin-bottom: 15px;">รวมทั้งหมด: <span id="cartTotal" style="color:var(--pink-dark)">0</span> บาท</h4>
+                <button class="btn" onclick="goToStep(2)">ชำระเงิน</button>
+                <button class="btn" style="background:#ccc; margin-top:5px;" onclick="closeCartModal()">ปิด</button>
+            </div>
+
+            <div id="step2" style="display:none;">
+                <p style="font-size:0.85rem; color:#666;">*กดค้างที่รูปภาพเพื่อบันทึก QR Code</p>
+                
+                <div class="qr-container">
+                    <img src="https://via.placeholder.com/180/ffb6c1/ffffff?text=QR+Code+Payment" id="qrCodeImg" class="qr-img" alt="QR Payment">
+                </div>
+
+                <div style="margin-bottom: 10px;">
+                    <button class="admin-add-btn admin-only" onclick="changeQrCodeImage()" style="padding: 4px 12px; font-size: 0.75rem; margin-bottom: 0;">
+                        <i class="fas fa-qrcode"></i> เปลี่ยนรูป QR Code
+                    </button>
+                </div>
+                
+                <div class="bank-account-list">
+                    <div class="account-oval-row">
+                        <span class="account-badge">WALLET</span>
+                        <span class="account-pill" id="walletNum">082-464-1315</span>
+                        <button class="copy-circle-btn" onclick="copyText('walletNum', 'TrueMoney Wallet')" title="คัดลอกเลขบัญชี">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="account-oval-row">
+                        <span class="account-badge">K-BANK</span>
+                        <span class="account-pill" id="bankNum">125-8-02893-3</span>
+                        <button class="copy-circle-btn" onclick="copyText('bankNum', 'กสิกรไทย (K-Bank)')" title="คัดลอกเลขบัญชี">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p style="font-size:0.8rem; color:gray; margin-bottom:10px;">กรุณาโอนเงินตามยอดชำระ และกดปุ่มถัดไปเพื่อแนบสลิป</p>
+                <button class="btn" onclick="goToStep(3)">ถัดไป (แนบสลิป)</button>
+            </div>
+
+            <div id="step3" style="display:none;">
+                <h3>แนบหลักฐานการชำระเงิน</h3>
+                <div class="form-group">
+                    <label>แนบสลิปการชำระเงิน (จำเป็น):</label>
+                    <input type="file" id="slipInput" accept="image/*">
+                </div>
+                <button class="btn" onclick="validateStep3()">ถัดไป</button>
+            </div>
+
+            <div id="step4" style="display:none;">
+                <h3>โปรดระบุข้อมูลสำหรับดึงเข้ากลุ่ม Line ID / number / link </h3>
+                <div class="form-group">
+                    <label>กรุณาตรวจสอบข้อมูลให้ถูกต้องก่อนส่ง(จำเป็น):</label>
+                    <input type="text" id="contactInput" placeholder="กรอกข้อมูลได้ที่นี่">
+                </div>
+                <button class="btn" id="btnSubmitOrder" onclick="validateStep4(event)">ยืนยันการสั่งซื้อ</button>
+            </div>
+
+            <div id="step5" style="display:none;">
+                <div class="success-card">
+                    <h4>สั่งซื้อและแนบหลักฐานเรียบร้อย ♡ 𓈒</h4>
+                    <p style="font-size:0.85rem; margin-top:10px;">
+                        หากมีข้อสงสัยที่ท่านไม่สบายใจหรือสอบถามในการสั่งซื้อ<br>
+                        สามารถสอบถามแอดมินได้ที่นี่ ♡ 𓈒
+                    </p>
+                    <a href="https://lin.ee/9d10ZrG" target="_blank" style="display:inline-block; margin: 15px 0; color:#00b900; font-size:2rem;">
+                        <i class="fab fa-line"></i>
+                    </a>
+                </div>
+                <button class="btn" style="margin-top:15px;" onclick="resetAndGoHome()">กลับไปหน้าหลัก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ADMIN_PASSWORD = "989800";
+            let isAdminLoggedIn = false;
+            let slipBase64 = "";
+
+            let products = [
+                { 
+                    name: "สติกเกอร์พาสเทล", 
+                    price: 50, 
+                    img: "https://via.placeholder.com/200/ffb6c1/ffffff?text=Item+1",
+                    previewUrl: "https://via.placeholder.com/600/ffb6c1/ffffff?text=Preview+Sticker" 
+                },
+                { 
+                    name: "พวงกุญแจอะคริลิก", 
+                    price: 89, 
+                    img: "https://via.placeholder.com/200/ffe4e1/5a4b4c?text=Item+2",
+                    previewUrl: "https://via.placeholder.com/600/ffe4e1/5a4b4c?text=Preview+Keychain" 
+                }
+            ];
+
+            let artworks = [
+                { name: "ภาพวาดคอมมิชชัน A", price: 300, img: "https://via.placeholder.com/300/ffb6c1/ffffff?text=Artwork+1" },
+                { name: "โลโก้ร้านค้าพาสเทล", price: 500, img: "https://via.placeholder.com/300/ffe4e1/5a4b4c?text=Artwork+2" }
+            ];
+
+            let currentAddingType = '';
+
+            window.switchPage = function(pageId, btnElement) {
+                const pages = document.querySelectorAll('.page');
+                pages.forEach(p => {
+                    p.classList.remove('active');
+                    p.style.display = 'none';
+                });
+                
+                const buttons = document.querySelectorAll('.bottom-nav button');
+                buttons.forEach(b => b.classList.remove('active'));
+                
+                const targetPage = document.getElementById(pageId);
+                if(targetPage) {
+                    targetPage.classList.add('active');
+                    targetPage.style.display = 'block';
+                }
+                
+                if(btnElement) {
+                    btnElement.classList.add('active');
+                }
+
+                const cartBtn = document.getElementById('cartBtn');
+                if (pageId === 'page3') {
+                    cartBtn.style.display = 'block';
+                } else {
+                    cartBtn.style.display = 'none';
+                }
+
+                window.scrollTo(0, 0);
+            };
+
+            window.changeCoverImage = function() {
+                const newUrl = prompt("กรุณาใส่ลิงก์รูปภาพโปรไฟล์/หน้าปกใหม่ (URL):");
+                if (newUrl && newUrl.trim() !== '') {
+                    document.getElementById('myProfilePic').src = newUrl.trim();
+                    alert('เปลี่ยนรูปเรียบร้อยแล้ว!');
+                }
+            };
+
+            window.changeQrCodeImage = function() {
+                const newUrl = prompt("กรุณาใส่ลิงก์รูปภาพ QR Code ชำระเงินใหม่ (URL):");
+                if (newUrl && newUrl.trim() !== '') {
+                    document.getElementById('qrCodeImg').src = newUrl.trim();
+                    alert('เปลี่ยนรูป QR Code เรียบร้อยแล้ว!');
+                }
+            };
+
+            window.openPreview = function(url) {
+                if (url.startsWith('http://') || url.startsWith('https://')) {
+                    if (url.match(/\.(jpeg|jpg|gif|png|webp)$/i) || url.includes('placeholder.com')) {
+                        document.getElementById('previewModalImg').src = url;
+                        document.getElementById('previewModal').style.display = 'flex';
+                    } else {
+                        window.open(url, '_blank');
+                    }
+                }
+            };
+
+            window.copyUsername = function(username, platform) {
+                navigator.clipboard.writeText(username).then(() => {
+                    alert(`📋 คัดลอกชื่อผู้ใช้ ${platform} (${username}) สำเร็จ!`);
+                }).catch(() => {
+                    alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
+                });
+            };
+
+            window.openLoginModal = function() {
+                if (isAdminLoggedIn) {
+                    alert('คุณเข้าสู่ระบบ Admin เรียบร้อยแล้ว');
+                    return;
+                }
+                document.getElementById('loginPassInput').value = '';
+                document.getElementById('loginErrorText').style.display = 'none';
+                document.getElementById('loginModal').style.display = 'flex';
+            };
+
+            window.closeLoginModal = function() {
+                document.getElementById('loginModal').style.display = 'none';
+            };
+
+            window.submitLogin = function() {
+                const pass = document.getElementById('loginPassInput').value;
+                const err = document.getElementById('loginErrorText');
+
+                if (pass === ADMIN_PASSWORD) {
+                    isAdminLoggedIn = true;
+                    document.body.classList.add('is-admin');
+                    closeLoginModal();
+                    alert('🔓 เข้าสู่ระบบ Admin สำเร็จ!');
+                } else {
+                    err.innerText = '❌ รหัสผ่านไม่ถูกต้อง!';
+                    err.style.display = 'block';
+                }
+            };
+
+            window.logoutAdmin = function() {
+                isAdminLoggedIn = false;
+                document.body.classList.remove('is-admin');
+                alert('🔒 ออกจากระบบ Admin เรียบร้อย');
+            };
+
+            function renderProducts() {
+                const grid = document.getElementById('productGrid');
+                if(!grid) return;
+                grid.innerHTML = products.map(p => `
+                    <div class="card">
+                        <img src="${p.img}" alt="${p.name}">
+                        <h4>${p.name}</h4>
+                        <div class="price">${p.price} บาท</div>
+                        
+                        ${p.previewUrl ? `
+                            <button class="btn-preview" onclick="openPreview('${p.previewUrl}')">
+                                <i class="fas fa-link"></i> example 
+                            </button>
+                        ` : ''}
+
+                        <button class="btn" onclick="addToCart('${p.name}', ${p.price})">เพิ่มลงตระกร้า</button>
+                    </div>
+                `).join('');
+            }
+
+            function renderArtworks() {
+                const grid = document.getElementById('artworkGrid');
+                if(!grid) return;
+                grid.innerHTML = artworks.map(a => `
+                    <div class="card">
+                        <img src="${a.img}" onclick="zoomImage(this.src)" alt="${a.name}">
+                        <h4>${a.name}</h4>
+                        <div class="price">price ${a.price} บาท</div>
+                        <button class="btn" onclick="goToContactPage()">contact</button>
+                    </div>
+                `).join('');
+            }
+
+            window.goToContactPage = function() {
+                const contactNavBtn = document.querySelectorAll('.bottom-nav button')[5];
+                switchPage('page6', contactNavBtn);
+            };
+
+            window.openAddItemModal = function(type) {
+                currentAddingType = type;
+                document.getElementById('addItemModalTitle').innerText = type === 'product' ? '➕ เพิ่มสินค้าใหม่' : '➕ เพิ่มผลงานใหม่';
+                document.getElementById('itemNameInput').value = '';
+                document.getElementById('itemPriceInput').value = '';
+                document.getElementById('itemImgInput').value = '';
+                document.getElementById('itemPreviewInput').value = '';
+                document.getElementById('addErrorText').style.display = 'none';
+
+                if(type === 'product') {
+                    document.getElementById('itemPreviewInput').style.display = 'block';
+                } else {
+                    document.getElementById('itemPreviewInput').style.display = 'none';
+                }
+
+                document.getElementById('addItemModal').style.display = 'flex';
+            };
+
+            window.closeAddItemModal = function() {
+                document.getElementById('addItemModal').style.display = 'none';
+            };
+
+            window.submitAddNewItem = function() {
+                const name = document.getElementById('itemNameInput').value.trim();
+                const price = parseFloat(document.getElementById('itemPriceInput').value);
+                let img = document.getElementById('itemImgInput').value.trim();
+                const previewUrl = document.getElementById('itemPreviewInput').value.trim();
+                const err = document.getElementById('addErrorText');
+
+                if (!name || isNaN(price)) {
+                    err.innerText = '❌ กรุณากรอกชื่อและราคาให้ถูกต้อง!';
+                    err.style.display = 'block';
+                    return;
+                }
+
+                if (!img) {
+                    img = 'https://via.placeholder.com/200/ffb6c1/ffffff?text=New+Item';
+                }
+
+                if (currentAddingType === 'product') {
+                    products.push({ name, price, img, previewUrl });
+                    renderProducts();
+                } else {
+                    artworks.push({ name, price, img });
+                    renderArtworks();
+                }
+
+                closeAddItemModal();
+            };
+
+            window.zoomImage = function(src) {
+                document.getElementById('modalImg').src = src;
+                document.getElementById('imgModal').style.display = 'flex';
+            };
+
+            const statuses = [
+                { text: "1. รอคิว", percent: 0 },
+                { text: "2. บรีฟงาน", percent: 20 },
+                { text: "3. ชำระเงิน", percent: 40 },
+                { text: "4. ดำเนินการ", percent: 60 },
+                { text: "5. รอคอนเฟิร์มงาน", percent: 80 },
+                { text: "6. ส่งงานแล้ว", percent: 100 }
+            ];
+
+            window.initQueue = function() {
+                const container = document.getElementById('queueList');
+                if (!container) return;
+                container.innerHTML = '';
+
+                for (let i = 1; i <= 20; i++) {
+                    const item = document.createElement('div');
+                    item.className = 'queue-card-modern';
+                    const initialStatusIdx = i <= 3 ? 3 : 0; 
+                    
+                    item.innerHTML = `
+                        <div class="queue-top-row">
+                            <span class="queue-title"><i class="fas fa-user-circle" style="color: #ffb6c1; margin-right: 5px;"></i> คิวที่ ${i}: คุณลูกค้า ${i}</span>
+                            <span class="status-badge" id="statusText-${i}">${statuses[initialStatusIdx].text} (${statuses[initialStatusIdx].percent}%)</span>
+                        </div>
+                        <div class="queue-detail"><i class="fas fa-paint-brush" style="font-size: 0.75rem; margin-right: 4px;"></i> รายละเอียด: ภาพวาดการ์ตูนพาสเทล</div>
+                        <div class="progress-track">
+                            <div class="progress-fill-modern" id="bar-${i}" style="width: ${statuses[initialStatusIdx].percent}%"></div>
+                        </div>
+                        <select class="status-select-modern admin-only" id="select-${i}" onchange="changeQueueStatus(${i}, this.value)">
+                            ${statuses.map((s, idx) => `<option value="${idx}" ${idx === initialStatusIdx ? 'selected' : ''}>${s.text}</option>`).join('')}
+                        </select>
+                    `;
+                    container.appendChild(item);
+                }
+            };
+
+            window.changeQueueStatus = function(queueNum, statusIdx) {
+                const status = statuses[statusIdx];
+                document.getElementById(`statusText-${queueNum}`).innerText = `${status.text} (${status.percent}%)`;
+                document.getElementById(`bar-${queueNum}`).style.width = `${status.percent}%`;
+            };
+
+            let cart = [];
+            window.addToCart = function(name, price) {
+                cart.push({ name, price });
+                updateCartUI();
+            };
+
+            window.updateCartUI = function() {
+                document.getElementById('cartCount').innerText = cart.length;
+                const list = document.getElementById('cartItemsList');
+                list.innerHTML = '';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    list.innerHTML += `<p>${index + 1}. ${item.name} - ${item.price} บาท</p>`;
+                });
+                document.getElementById('cartTotal').innerText = total;
+            };
+
+            window.openCartModal = function() {
+                if (cart.length === 0) return;
+                goToStep(1);
+                document.getElementById('checkoutModal').style.display = 'flex';
+            };
+
+            window.closeCartModal = function() {
+                document.getElementById('checkoutModal').style.display = 'none';
+            };
+
+            window.goToStep = function(stepNum) {
+                for (let i = 1; i <= 5; i++) {
+                    document.getElementById(`step${i}`).style.display = 'none';
+                }
+                document.getElementById(`step${stepNum}`).style.display = 'block';
+            };
+
+            window.copyText = function(elementId, providerName) {
+                const text = document.getElementById(elementId).innerText;
+                navigator.clipboard.writeText(text).then(() => {
+                    alert(`📋 คัดลอกเลขบัญชี ${providerName} (${text}) สำเร็จ!`);
+                }).catch(() => {
+                    alert('ไม่สามารถคัดลอกได้ กรุณาลองใหม่อีกครั้ง');
+                });
+            };
+
+            function compressSlipImage(file, maxWidth, quality, callback) {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = function(event) {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        callback(canvas.toDataURL('image/jpeg', quality));
+                    };
+                };
+            }
+
+            window.validateStep3 = function() {
+                const slipInput = document.getElementById('slipInput');
+                if (!slipInput.files || slipInput.files.length === 0) {
+                    alert('กรุณาแนบไฟล์สลิปการชำระเงินก่อนครับ');
+                    return;
+                }
+
+                const file = slipInput.files[0];
+                compressSlipImage(file, 500, 0.6, function(compressedBase64) {
+                    slipBase64 = compressedBase64;
+                    goToStep(4);
+                });
+            };
+
+            window.validateStep4 = function(evt) {
+                const contact = document.getElementById('contactInput').value.trim();
+                if (!contact) {
+                    alert('กรุณาระบุข้อมูลติดต่อก่อนครับ');
+                    return;
+                }
+
+                let itemsListText = cart.map((item, idx) => `${idx + 1}. ${item.name} (${item.price} บาท)`).join("\n");
+                let totalAmount = document.getElementById('cartTotal').innerText;
+
+                const templateParams = {
+                    order_items: itemsListText,
+                    total_price: totalAmount + " บาท",
+                    customer_contact: contact,
+                    slip_image: slipBase64
+                };
+
+                const submitBtn = document.getElementById('btnSubmitOrder');
+                submitBtn.disabled = true;
+                submitBtn.innerText = "กำลังส่งข้อมูล...";
+
+                emailjs.send('service_g9j94nb', 'template_p518rea', templateParams)
+                    .then(function(response) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = "ยืนยันการสั่งซื้อ";
+                        goToStep(5);
+                    }, function(error) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = "ยืนยันการสั่งซื้อ";
+                        alert('เกิดข้อผิดพลาดในการส่งข้อมูล: ' + JSON.stringify(error));
+                    });
+            };
+
+            window.resetAndGoHome = function() {
+                cart = [];
+                slipBase64 = "";
+                updateCartUI();
+                document.getElementById('slipInput').value = '';
+                document.getElementById('contactInput').value = '';
+                closeCartModal();
+                const firstNavBtn = document.querySelector('.bottom-nav button');
+                switchPage('page1', firstNavBtn);
+            };
+
+            renderProducts();
+            renderArtworks();
+            initQueue();
+        });
+    </script>
+</body>
+</html>
